@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Register Face</h2>
+<p>Enter your name, allow webcam access, then capture multiple frames to register.</p>
+<label>Name</label>
+<input id="name" type="text" placeholder="Enter your name" />
+<video id="video" autoplay playsinline width="640" height="480"></video>
+<canvas id="canvas" width="640" height="480" style="display:none"></canvas>
+<div style="margin-top:12px;">
+    <button id="captureButton">Capture & Register</button>
+</div>
+<div id="status"></div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/camera.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    setupCamera();
+    document.getElementById('captureButton').addEventListener('click', () => {
+        const name = document.getElementById('name').value.trim();
+        if (!name) {
+            showStatus('Please enter your name.', true);
+            return;
+        }
+        captureAndSend('/register', { name });
+    });
+});
+</script>
+{% endblock %}

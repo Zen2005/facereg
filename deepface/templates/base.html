@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Face Authentication</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f4f6f8; color: #333; }
+        .container { max-width: 900px; margin: 0 auto; padding: 24px; }
+        header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+        nav a { margin-right: 16px; text-decoration: none; color: #0066cc; }
+        .card { background: #fff; border-radius: 12px; padding: 24px; box-shadow: 0 12px 28px rgba(0,0,0,.08); }
+        button { border: none; border-radius: 8px; padding: 10px 16px; background: #0066cc; color: #fff; cursor: pointer; }
+        button:disabled { background: #a0b8d4; cursor: not-allowed; }
+        input, label { display: block; width: 100%; margin-bottom: 12px; }
+        input[type="text"] { padding: 10px; border: 1px solid #ccd0d7; border-radius: 8px; }
+        #status { margin-top: 12px; }
+        video, canvas { border-radius: 12px; max-width: 100%; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Face Authentication</h1>
+            <nav>
+                <a href="/">Home</a>
+                <a href="/register">Register</a>
+                <a href="/login">Login</a>
+            </nav>
+        </header>
+
+        <main class="card">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

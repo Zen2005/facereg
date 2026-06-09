@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Login with Face</h2>
+<p>Allow the webcam and capture multiple frames to authenticate.</p>
+<video id="video" autoplay playsinline width="640" height="480"></video>
+<canvas id="canvas" width="640" height="480" style="display:none"></canvas>
+<div style="margin-top:12px;">
+    <button id="captureButton">Capture & Login</button>
+</div>
+<div id="status"></div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/camera.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    setupCamera();
+    document.getElementById('captureButton').addEventListener('click', () => {
+        captureAndSend('/login');
+    });
+});
+</script>
+{% endblock %}
